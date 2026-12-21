@@ -1,6 +1,6 @@
 # C4 · Crack Chat arChiving Cabinet
 
-**1.0.0** · Steven Hawguking
+**1.0.1** · Steven Hawguking
 
 크랙 채팅을 이미지, 장기기억, 단기기억, 유저노트와 함께 HTML 한 파일에 보관하는 비공식 유저스크립트입니다. 저장한 대화는 브라우저에서 읽고 편집할 수 있습니다.
 

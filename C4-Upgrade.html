@@ -638,7 +638,7 @@ main{background:var(--panel);width:min(100%,480px);min-width:0;padding:clamp(19p
 #logo svg{color:var(--accent)}
 #logo .cabinetName{display:flex;flex-direction:column;line-height:1.22;font-size:16px}
 #logo .cabinetPrefix{font-size:12px;color:var(--muted)}
-#logo::after{content:"1.0.0";margin-left:auto;color:var(--accentInk);background:var(--soft);padding:4px 10px;border-radius:18px;font-size:12px}
+#logo::after{content:"1.0.1";margin-left:auto;color:var(--accentInk);background:var(--soft);padding:4px 10px;border-radius:18px;font-size:12px}
 main h1{font-size:23px;letter-spacing:-.04em;line-height:1.45;margin:0 0 7px}
 main p{color:var(--muted);line-height:1.65;font-size:14px}
 #box{background:var(--bg);border:1px dashed var(--light);border-radius:16px;margin:22px 0;padding:19px 12px;text-align:center}
@@ -659,12 +659,11 @@ main p{color:var(--muted);line-height:1.65;font-size:14px}
 <input type="file" id="source" hidden accept=".html,.htm,text/html">
 <button id="pick" type="button" class="softbtn">HTML 파일 선택</button>
 <div id="selected">여기에 파일을 끌어다 놓아도 됩니다.</div>
-<p id="info" role="status">C4 1.0.0 및 이전 개발판 저장본 지원</p>
+<p id="info" role="status">C4 1.0.0~1.0.1 및 이전 개발판 저장본 지원</p>
 </div>
 <div id="modes"></div>
 <a role="button" id="makeCopy" class="cta" tabindex="0" aria-disabled="true">새 HTML 사본 저장</a>
 <p id="privacy">기기 안에서만 처리하며 원본 파일은 그대로 유지됩니다.</p>
-<p style="font-size:12px">C4 1.0.0 · Steven Hawguking</p>
 <noscript>자바스크립트를 지원하는 브라우저로 열어 주세요.</noscript>
 </main>
 <script id="engine" type="text/javascript">/*
@@ -800,7 +799,7 @@ const D=JSON.parse($('#payload').textContent);
 
 
 // Shared by the live exporter and by the offline reader.
-const version='C4 1.0.0';
+const version='C4 1.0.1';
 const imageTypes=/\.(?:jpe?g|png|gif|webp|avif|bmp|apng)(?:[?#].*)?$/i;
 const memInfo={long:['장기기억','layers'],short:['단기기억','clock'],note:['유저노트','note']};
 const names={sans:'기본 고딕',maru:'마루부리',kopub:'KoPub 바탕',nanum:'나눔명조',serif:'기본 명조체',mono:'고정폭',own:'설치된 글꼴 직접 입력'};
@@ -947,7 +946,7 @@ function archiveParts(d){
 }
 function htmlBlob(d,tpl){
  const sub=(key,body)=>'<scr'+'ipt id="'+key+'" type="text/javascript">'+body+'</scr'+'ipt>';
- const starter='<!doctype html><html lang="ko" data-theme="'+(d.look.theme==='light'?'light':'dark')+'"><head><meta charset="utf-8"><meta name="generator" content="C4 1.0.0 · Steven Hawguking"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI2IiBmaWxsPSIjZWY1NTM5Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMywzKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxyZWN0IHg9IjIuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTQuMiA3aDEuNm0tMS42IDNoMS42Ii8+PGNpcmNsZSBjeD0iNS4wIiBjeT0iMTciIHI9Ii43MiIvPjxyZWN0IHg9IjkuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTExLjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjEyLjAiIGN5PSIxNyIgcj0iLjcyIi8+PHJlY3QgeD0iMTYuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTE4LjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjE5LjAiIGN5PSIxNyIgcj0iLjcyIi8+PC9nPjwvc3ZnPg=="><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>'+E(d.title)+' · C4</title><style id="visual">'+tpl.css+'</style></head><body><div id="app"></div><div id="layer" hidden></div><div id="toast" role="status"></div><noscript>이 파일을 자바스크립트가 허용된 웹 브라우저에서 열어 주세요.</noscript><script id="payload" type="application/json">';
+ const starter='<!doctype html><html lang="ko" data-theme="'+(d.look.theme==='light'?'light':'dark')+'"><head><meta charset="utf-8"><meta name="generator" content="C4 1.0.1"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI2IiBmaWxsPSIjZWY1NTM5Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMywzKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxyZWN0IHg9IjIuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTQuMiA3aDEuNm0tMS42IDNoMS42Ii8+PGNpcmNsZSBjeD0iNS4wIiBjeT0iMTciIHI9Ii43MiIvPjxyZWN0IHg9IjkuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTExLjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjEyLjAiIGN5PSIxNyIgcj0iLjcyIi8+PHJlY3QgeD0iMTYuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTE4LjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjE5LjAiIGN5PSIxNyIgcj0iLjcyIi8+PC9nPjwvc3ZnPg=="><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>'+E(d.title)+' · C4</title><style id="visual">'+tpl.css+'</style></head><body><div id="app"></div><div id="layer" hidden></div><div id="toast" role="status"></div><noscript>이 파일을 자바스크립트가 허용된 웹 브라우저에서 열어 주세요.</noscript><script id="payload" type="application/json">';
  // Large collections are written in separate inert elements, avoiding one giant
  // JSON string when reading the file. They still travel in the same HTML.
  const grouped=Object.values(d.images).reduce((n,s)=>n+s.length,0)>16*1024*1024;
@@ -2063,7 +2062,7 @@ mobile.addEventListener('change',layout);shell();
 <script id="upgrade" type="text/javascript">(()=>{'use strict';
 
 // Shared by the live exporter and by the offline reader.
-const version='C4 1.0.0';
+const version='C4 1.0.1';
 const imageTypes=/\.(?:jpe?g|png|gif|webp|avif|bmp|apng)(?:[?#].*)?$/i;
 const memInfo={long:['장기기억','layers'],short:['단기기억','clock'],note:['유저노트','note']};
 const names={sans:'기본 고딕',maru:'마루부리',kopub:'KoPub 바탕',nanum:'나눔명조',serif:'기본 명조체',mono:'고정폭',own:'설치된 글꼴 직접 입력'};
@@ -2210,7 +2209,7 @@ function archiveParts(d){
 }
 function htmlBlob(d,tpl){
  const sub=(key,body)=>'<scr'+'ipt id="'+key+'" type="text/javascript">'+body+'</scr'+'ipt>';
- const starter='<!doctype html><html lang="ko" data-theme="'+(d.look.theme==='light'?'light':'dark')+'"><head><meta charset="utf-8"><meta name="generator" content="C4 1.0.0 · Steven Hawguking"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI2IiBmaWxsPSIjZWY1NTM5Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMywzKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxyZWN0IHg9IjIuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTQuMiA3aDEuNm0tMS42IDNoMS42Ii8+PGNpcmNsZSBjeD0iNS4wIiBjeT0iMTciIHI9Ii43MiIvPjxyZWN0IHg9IjkuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTExLjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjEyLjAiIGN5PSIxNyIgcj0iLjcyIi8+PHJlY3QgeD0iMTYuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTE4LjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjE5LjAiIGN5PSIxNyIgcj0iLjcyIi8+PC9nPjwvc3ZnPg=="><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>'+E(d.title)+' · C4</title><style id="visual">'+tpl.css+'</style></head><body><div id="app"></div><div id="layer" hidden></div><div id="toast" role="status"></div><noscript>이 파일을 자바스크립트가 허용된 웹 브라우저에서 열어 주세요.</noscript><script id="payload" type="application/json">';
+ const starter='<!doctype html><html lang="ko" data-theme="'+(d.look.theme==='light'?'light':'dark')+'"><head><meta charset="utf-8"><meta name="generator" content="C4 1.0.1"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAzMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI2IiBmaWxsPSIjZWY1NTM5Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMywzKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxyZWN0IHg9IjIuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTQuMiA3aDEuNm0tMS42IDNoMS42Ii8+PGNpcmNsZSBjeD0iNS4wIiBjeT0iMTciIHI9Ii43MiIvPjxyZWN0IHg9IjkuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTExLjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjEyLjAiIGN5PSIxNyIgcj0iLjcyIi8+PHJlY3QgeD0iMTYuNSIgeT0iMyIgd2lkdGg9IjUiIGhlaWdodD0iMTgiIHJ4PSIxLjI1Ii8+PHBhdGggZD0iTTE4LjIgN2gxLjZtLTEuNiAzaDEuNiIvPjxjaXJjbGUgY3g9IjE5LjAiIGN5PSIxNyIgcj0iLjcyIi8+PC9nPjwvc3ZnPg=="><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>'+E(d.title)+' · C4</title><style id="visual">'+tpl.css+'</style></head><body><div id="app"></div><div id="layer" hidden></div><div id="toast" role="status"></div><noscript>이 파일을 자바스크립트가 허용된 웹 브라우저에서 열어 주세요.</noscript><script id="payload" type="application/json">';
  // Large collections are written in separate inert elements, avoiding one giant
  // JSON string when reading the file. They still travel in the same HTML.
  const grouped=Object.values(d.images).reduce((n,s)=>n+s.length,0)>16*1024*1024;
@@ -2482,7 +2481,7 @@ async function readSavedFile(file,isCurrent=()=>true){
  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const safeID=s=>typeof s==='string'&&/^[A-Za-z0-9_-]+$/.test(s);
  const invalid=()=>{throw Error('format')};
- if(!record(data)||!(data.version===version||/^C4 1\.[1-6]\.\d+$/.test(data.version))||typeof data.title!=='string'||!record(data.look)||
+ if(!record(data)||!(data.version===version||data.version==="C4 1.0.0"||/^C4 1\.[1-6]\.\d+$/.test(data.version))||typeof data.title!=='string'||!record(data.look)||
     !Array.isArray(data.chapters)||!data.chapters.length||!Array.isArray(data.messages)||!data.messages.length||
     !record(data.images)||!record(data.memory)||!Array.isArray(data.marks))invalid();
  const chapters=new Set(),ids=new Set();
@@ -2528,7 +2527,7 @@ async function readSavedFile(file,isCurrent=()=>true){
 // Preserve original IDs, chapter membership, gaps and partial-file offsets.
 function upgradeDocument(doc,mode,commands){
  let prev=null,offset=0;
- const messages=(doc.version===version||/^C4 1\.6\./.test(doc.version))?doc.messages:doc.messages.map(m=>{
+ const messages=(doc.version===version||doc.version==="C4 1.0.0"||/^C4 1\.6\./.test(doc.version))?doc.messages:doc.messages.map(m=>{
   if(m.role==='manual'||m.role==='system'||m.turn==null)return m;
   const old=m.turn,item={...m};
   delete item.intro;
@@ -2588,7 +2587,7 @@ function startUpgrade(){
    release?.();
    const result=upgradeDocument(doc,mode,commands);
    const base=title.textContent.replace(/\.html?$/i,'').replace(/_C4-1\.[1-6]\.\d+$/,'');
-   release=archiveLink(link,htmlBlob(result,tpl),base.slice(0,83)+'_C4-1.0.0');
+   release=archiveLink(link,htmlBlob(result,tpl),base.slice(0,83)+'_C4-1.0.1');
    setTimeout(release,0)
   }catch{e.preventDefault();info('사본을 만들지 못했습니다. 기기의 여유 메모리와 파일 내용을 확인해 주세요.',true)}
  }
